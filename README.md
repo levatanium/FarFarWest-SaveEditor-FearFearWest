@@ -12,7 +12,7 @@ The **Give All Fish** preset fills all 30 main-fish/rareness combinations and al
 
 ## v11.5 — Upgrade Caps and Save Compatibility
 
-The **Max Item Upgrades** preset applies save-confirmed maxima across the Hero and all owned weapons. It synchronizes remaining slot counts so purchased plus allocated slots equal the sum of the item's final upgrade levels. Boomerang Lingering Time and Range use their in-game cap of **8**. Unknown tweak types are left unchanged until their limits are verified. The parser also preserves a BoolProperty tag variant found in newer saves so they can be opened and saved without changing those bytes.
+The **Max Item Upgrades** preset fills missing known upgrade entries and applies save-confirmed maxima across the Hero and all weapons. It creates or synchronizes remaining slot counts so purchased plus allocated slots equal the sum of the item's final upgrade levels. Boomerang Lingering Time and Range use their in-game cap of **8**. Unknown tweak types are left unchanged until their limits are verified. The parser also preserves a BoolProperty tag variant found in newer saves so they can be opened and saved without changing those bytes.
 
 ## v11.4 — Multi-Account Save Compatibility
 
