@@ -14,6 +14,7 @@ from typing import Any, Callable
 from .i18n import I18N
 
 INT32_MAX = 2147483647
+UPGRADE_SLOT_BASE = 20
 
 
 def _short(name: str) -> str:
@@ -355,19 +356,18 @@ def preset_max_upgrades(props):
         allocated = sum(int(tweak.get("value", 0)) for tweak in tweak_items)
         if inventory_template is not None:
             slot_name = f"upgradeSlot{item_name}"
-            purchased = inventory_records.get(f"purchasedUpgradeSlot{item_name}")
-            purchased_count = int(purchased[0]["value"]) if purchased else 0
+            remaining = max(0, allocated - UPGRADE_SLOT_BASE)
             slot_amount = inventory_records.get(slot_name)
             if slot_amount is None:
                 entry = copy.deepcopy(inventory_template)
                 name_p = next(p for p in entry if _short(p["_name"]) == "name")
                 amount_p = next(p for p in entry if _short(p["_name"]) == "amount")
                 name_p["value"] = slot_name
-                amount_p["value"] = max(0, allocated - purchased_count)
+                amount_p["value"] = remaining
                 inventory_entries.append(entry)
                 inventory_records[slot_name] = (amount_p, entry)
             else:
-                slot_amount[0]["value"] = max(0, allocated - purchased_count)
+                slot_amount[0]["value"] = remaining
     return I18N.t("msg_maxed_upgrades", n=n)
 
 

@@ -3,6 +3,7 @@ import unittest
 from ffw_editor.gvas import Reader, Writer, _read_property, _write_property
 from ffw_editor.presets import (
     REGULAR_FISH,
+    UPGRADE_SLOT_BASE,
     UPGRADE_CAPS,
     UNIQUE_FISH,
     preset_give_fish,
@@ -113,8 +114,11 @@ class PresetTests(unittest.TestCase):
         preset_max_upgrades(props)
 
         self.assertEqual([tweak["value"] for tweak in tweaks], [8, 5, 3, 8, 8])
-        self.assertEqual(slot_amount["value"], 24)
-        self.assertEqual(slot_amount["value"] + 8, sum(tweak["value"] for tweak in tweaks))
+        self.assertEqual(slot_amount["value"], 12)
+        self.assertEqual(
+            slot_amount["value"] + UPGRADE_SLOT_BASE,
+            sum(tweak["value"] for tweak in tweaks),
+        )
 
     def test_hero_and_lasso_use_save_confirmed_maxima(self):
         hero_tweaks = [
@@ -192,6 +196,12 @@ class PresetTests(unittest.TestCase):
             for item in props[0]["value"]["items"]
         }
         self.assertEqual(set(UPGRADE_CAPS), set(item_records))
+        inventory_records = {}
+        for entry in props[1]["value"]:
+            name = next(p["value"] for p in entry if p["_name"].startswith("name"))
+            amount = next(p["value"] for p in entry if p["_name"].startswith("amount"))
+            inventory_records[name] = amount
+
         for item_name, caps in UPGRADE_CAPS.items():
             tweaks_prop = item_records[item_name]["value"][0]
             actual = {
@@ -199,17 +209,16 @@ class PresetTests(unittest.TestCase):
                 for tweak in tweaks_prop["value"]["items"]
             }
             self.assertEqual(actual, caps)
+            self.assertEqual(
+                inventory_records[f"upgradeSlot{item_name}"] + UPGRADE_SLOT_BASE,
+                sum(caps.values()),
+            )
 
-        inventory_records = {}
-        for entry in props[1]["value"]:
-            name = next(p["value"] for p in entry if p["_name"].startswith("name"))
-            amount = next(p["value"] for p in entry if p["_name"].startswith("amount"))
-            inventory_records[name] = amount
         self.assertEqual(inventory_records["upgradeSlotitemHero"], 25)
-        self.assertEqual(inventory_records["upgradeSlotitemDualRevolver"], 59)
+        self.assertEqual(inventory_records["upgradeSlotitemDualRevolver"], 49)
         self.assertEqual(
             inventory_records["upgradeSlotitemLasso"],
-            sum(UPGRADE_CAPS["itemLasso"].values()),
+            sum(UPGRADE_CAPS["itemLasso"].values()) - UPGRADE_SLOT_BASE,
         )
 
         preset_max_upgrades(props)
