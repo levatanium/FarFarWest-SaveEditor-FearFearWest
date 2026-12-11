@@ -14,7 +14,6 @@ from typing import Any, Callable
 from .i18n import I18N
 
 INT32_MAX = 2147483647
-UPGRADE_SLOT_BASE = 20
 
 
 def _short(name: str) -> str:
@@ -221,6 +220,13 @@ def preset_give_fish(props):
 
 # Per-item maximum ranks confirmed by the supplied save. Unknown tweaks keep
 # their current value rather than being raised to an unverified rank.
+COMMON_WEAPON_CAPS = {
+    "jokerUpgradeDamage": 8,
+    "jokerUpgradeLifesteal": 5,
+    "jokerUpgradeLifesteal_Lower": 5,
+    "jokerUpgradeDrawSpeed": 3,
+}
+
 UPGRADE_CAPS = {
     "itemHero": {
         "jokerUpgradeSpellCooldownReduction": 6, "jokerUpgradeHeroSpeed": 6,
@@ -228,75 +234,71 @@ UPGRADE_CAPS = {
         "jokerUpgradeJumpHeight": 6, "jokerUpgradeLuck": 5,
     },
     "itemBoomerang": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeLifesteal": 5,
-        "jokerUpgradeDrawSpeed": 3, "jokerUpgradeBoomerangLingeringTime": 8,
-        "jokerUpgradeBoomerangRange": 8,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeBoomerangLingeringTime": 8, "jokerUpgradeBoomerangRange": 8,
     },
     "itemDualRevolver": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeReloadSpeed": 16,
-        "jokerUpgradeTotalAmmoBagC": 16, "jokerUpgradeFirerate": 16,
-        "jokerUpgradeLifesteal": 5, "jokerUpgradeAccuracy": 5,
-        "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeReloadSpeed": 16, "jokerUpgradeTotalAmmoBagC": 16,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeAccuracy": 5,
     },
     "itemLongRanger": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeClipSize": 16,
-        "jokerUpgradeReloadSpeed": 16, "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeClipSize": 16, "jokerUpgradeReloadSpeed": 16,
         "jokerUpgradeFirerate": 16,
     },
     "itemPistol": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeFirerate": 16,
-        "jokerUpgradeClipSize": 16, "jokerUpgradeReloadSpeed": 16,
-        "jokerUpgradeLifesteal": 5, "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeClipSize": 16,
+        "jokerUpgradeReloadSpeed": 16,
     },
     "itemBow": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeFirerateC": 8,
-        "jokerUpgradeTotalAmmoBagC": 16, "jokerUpgradeLifesteal": 5,
-        "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerateC": 8, "jokerUpgradeTotalAmmoBagC": 16,
     },
     "itemSheriffStar": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeFirerate": 16,
-        "jokerUpgradeLifesteal": 5, "jokerUpgradeDrawSpeed": 3,
-        "jokerUpgradeSherrifStarPickUpRange": 10,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeSherrifStarPickUpRange": 10,
     },
     "itemBanjo": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeFirerateB": 8,
-        "jokerUpgradeWeaponMeleeRange": 10, "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerateB": 8, "jokerUpgradeWeaponMeleeRange": 10,
         "jokerUpgradeChordCapacity": 5,
     },
     "itemQuadCylinder": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeFirerate": 16,
-        "jokerUpgradeClipSize": 16, "jokerUpgradeReloadSpeed": 16,
-        "jokerUpgradeAccuracy": 5, "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeClipSize": 16,
+        "jokerUpgradeReloadSpeed": 16, "jokerUpgradeAccuracy": 5,
     },
     "itemMinigun": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeFirerateB": 8,
-        "jokerUpgradeTotalAmmoBagC": 16, "jokerUpgradeAccuracy": 5,
-        "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerateB": 8, "jokerUpgradeTotalAmmoBagC": 16,
+        "jokerUpgradeAccuracy": 5,
     },
     "itemShotgun": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeFirerate": 16,
-        "jokerUpgradeClipSize": 16, "jokerUpgradeReloadSpeed": 16,
-        "jokerUpgradeAccuracy": 5, "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeClipSize": 16,
+        "jokerUpgradeReloadSpeed": 16, "jokerUpgradeAccuracy": 5,
     },
     "itemWinchester": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeFirerate": 16,
-        "jokerUpgradeClipSize": 16, "jokerUpgradeReloadSpeed": 16,
-        "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerate": 16, "jokerUpgradeClipSize": 16,
+        "jokerUpgradeReloadSpeed": 16,
     },
     "itemKnuckles": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeFirerateB": 8,
-        "jokerUpgradeWeaponMeleeRange": 10, "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerateB": 8, "jokerUpgradeWeaponMeleeRange": 10,
         "jokerUpgradeChargingSpeed": 4,
     },
     "itemLasso": {
-        "jokerUpgradeDamage": 8, "jokerUpgradeFirerateB": 8,
-        "jokerUpgradeWeaponMeleeRange": 10, "jokerUpgradeDrawSpeed": 3,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeFirerateB": 8, "jokerUpgradeWeaponMeleeRange": 10,
         "jokerUpgradeChargingSpeed": 4,
     },
     "itemJetpack": {
-        "jokerUpgradeDrawSpeed": 3, "jokerUpgradeJetpackFlightDuration": 10,
-        "jokerUpgradeJetpackForce": 10, "jokerUpgradeJetpackFuel": 12,
-        "jokerUpgradeDamage": 8,
+        **COMMON_WEAPON_CAPS,
+        "jokerUpgradeJetpackFlightDuration": 10, "jokerUpgradeJetpackForce": 10,
+        "jokerUpgradeJetpackFuel": 12,
     },
 }
 
@@ -305,69 +307,23 @@ def preset_max_upgrades(props):
     ups = _find(props, "itemsUpgrades")
     if not ups:
         return "itemsUpgrades not found"
-    items = ups["value"]["items"]
-    item_records = {str(item["key"]): item for item in items}
-    item_template = next(iter(items), None)
-    if item_template is None:
-        return "itemsUpgrades has no weapon records"
-
-    for item_name in UPGRADE_CAPS:
-        if item_name not in item_records:
-            item = copy.deepcopy(item_template)
-            item["key"] = item_name
-            tweaks_p = next(
-                (p for p in item["value"] if _short(p["_name"]) == "tweaks"),
-                None,
-            )
-            if tweaks_p:
-                tweaks_p["value"]["items"] = []
-            items.append(item)
-            item_records[item_name] = item
-
-    inventory_prop = _find(props, "runtimeInventory")
-    inventory_entries = inventory_prop["value"] if inventory_prop else []
-    inventory_records = {}
-    inventory_template = next(iter(inventory_entries), None)
-    for entry in inventory_entries:
-        name_p = next((p for p in entry if _short(p["_name"]) == "name"), None)
-        amount_p = next((p for p in entry if _short(p["_name"]) == "amount"), None)
-        if name_p and amount_p:
-            inventory_records[str(name_p["value"])] = (amount_p, entry)
-
+    inventory = {name: amount for name, amount in _inventory_entries(props)}
     n = 0
-    for item_name, item in item_records.items():
+    for item in ups["value"]["items"]:
         item_name = str(item["key"])
         tweaks_p = next((p for p in item["value"] if _short(p["_name"]) == "tweaks"), None)
         if not tweaks_p:
             continue
-        tweak_items = tweaks_p["value"]["items"]
-        tweak_records = {str(tweak["key"]): tweak for tweak in tweak_items}
-        for key, cap in UPGRADE_CAPS.get(item_name, {}).items():
-            tweak = tweak_records.get(key)
-            if tweak is None:
-                tweak = {"key": key, "value": cap}
-                tweak_items.append(tweak)
-                tweak_records[key] = tweak
-            tweak["value"] = cap
+        caps = UPGRADE_CAPS.get(item_name, {})
+        for tw in tweaks_p["value"]["items"]:
+            cap = caps.get(str(tw["key"]), int(tw.get("value", 0)))
+            tw["value"] = cap
             n += 1
-
-        if item_name not in UPGRADE_CAPS:
-            continue
-        allocated = sum(int(tweak.get("value", 0)) for tweak in tweak_items)
-        if inventory_template is not None:
-            slot_name = f"upgradeSlot{item_name}"
-            remaining = max(0, allocated - UPGRADE_SLOT_BASE)
-            slot_amount = inventory_records.get(slot_name)
-            if slot_amount is None:
-                entry = copy.deepcopy(inventory_template)
-                name_p = next(p for p in entry if _short(p["_name"]) == "name")
-                amount_p = next(p for p in entry if _short(p["_name"]) == "amount")
-                name_p["value"] = slot_name
-                amount_p["value"] = remaining
-                inventory_entries.append(entry)
-                inventory_records[slot_name] = (amount_p, entry)
-            else:
-                slot_amount[0]["value"] = remaining
+        slot_amount = inventory.get(f"upgradeSlot{item_name}")
+        purchased_amount = inventory.get(f"purchasedUpgradeSlot{item_name}")
+        if slot_amount is not None and purchased_amount is not None:
+            allocated = sum(int(tw.get("value", 0)) for tw in tweaks_p["value"]["items"])
+            slot_amount["value"] = max(0, allocated - int(purchased_amount["value"]))
     return I18N.t("msg_maxed_upgrades", n=n)
 
 

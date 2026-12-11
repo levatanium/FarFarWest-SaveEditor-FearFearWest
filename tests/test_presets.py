@@ -3,8 +3,6 @@ import unittest
 from ffw_editor.gvas import Reader, Writer, _read_property, _write_property
 from ffw_editor.presets import (
     REGULAR_FISH,
-    UPGRADE_SLOT_BASE,
-    UPGRADE_CAPS,
     UNIQUE_FISH,
     preset_give_fish,
     preset_max_upgrades,
@@ -114,11 +112,8 @@ class PresetTests(unittest.TestCase):
         preset_max_upgrades(props)
 
         self.assertEqual([tweak["value"] for tweak in tweaks], [8, 5, 3, 8, 8])
-        self.assertEqual(slot_amount["value"], 12)
-        self.assertEqual(
-            slot_amount["value"] + UPGRADE_SLOT_BASE,
-            sum(tweak["value"] for tweak in tweaks),
-        )
+        self.assertEqual(slot_amount["value"], 24)
+        self.assertEqual(slot_amount["value"] + 8, sum(tweak["value"] for tweak in tweaks))
 
     def test_hero_and_lasso_use_save_confirmed_maxima(self):
         hero_tweaks = [
@@ -150,79 +145,6 @@ class PresetTests(unittest.TestCase):
 
         self.assertEqual(sum(t["value"] for t in hero_tweaks), 45)
         self.assertEqual(sum(t["value"] for t in lasso_tweaks), 33)
-
-    def test_max_upgrades_adds_missing_stats_and_reconciles_slots(self):
-        hero_tweaks = [{"key": "jokerUpgradeHeal", "value": 1}]
-        revolver_tweaks = [{"key": "jokerUpgradeDamage", "value": 2}]
-        props = [
-            {
-                "_name": "itemsUpgrades_1",
-                "value": {
-                    "items": [
-                        {"key": "itemHero", "value": [{
-                            "_name": "tweaks_1",
-                            "value": {"items": hero_tweaks, "num_keys_to_remove": 0},
-                        }]},
-                        {"key": "itemDualRevolver", "value": [{
-                            "_name": "tweaks_2",
-                            "value": {"items": revolver_tweaks, "num_keys_to_remove": 0},
-                        }]},
-                    ],
-                },
-            },
-            {
-                "_name": "runtimeInventory_1",
-                "value": [
-                    [
-                        {"_name": "name_1", "value": "moneyGold"},
-                        {"_name": "amount_1", "value": 100},
-                    ],
-                    [
-                        {"_name": "name_2", "value": "purchasedUpgradeSlotitemHero"},
-                        {"_name": "amount_2", "value": 20},
-                    ],
-                    [
-                        {"_name": "name_3", "value": "purchasedUpgradeSlotitemDualRevolver"},
-                        {"_name": "amount_3", "value": 10},
-                    ],
-                ],
-            },
-        ]
-
-        preset_max_upgrades(props)
-
-        item_records = {
-            item["key"]: item
-            for item in props[0]["value"]["items"]
-        }
-        self.assertEqual(set(UPGRADE_CAPS), set(item_records))
-        inventory_records = {}
-        for entry in props[1]["value"]:
-            name = next(p["value"] for p in entry if p["_name"].startswith("name"))
-            amount = next(p["value"] for p in entry if p["_name"].startswith("amount"))
-            inventory_records[name] = amount
-
-        for item_name, caps in UPGRADE_CAPS.items():
-            tweaks_prop = item_records[item_name]["value"][0]
-            actual = {
-                tweak["key"]: tweak["value"]
-                for tweak in tweaks_prop["value"]["items"]
-            }
-            self.assertEqual(actual, caps)
-            self.assertEqual(
-                inventory_records[f"upgradeSlot{item_name}"] + UPGRADE_SLOT_BASE,
-                sum(caps.values()),
-            )
-
-        self.assertEqual(inventory_records["upgradeSlotitemHero"], 25)
-        self.assertEqual(inventory_records["upgradeSlotitemDualRevolver"], 49)
-        self.assertEqual(
-            inventory_records["upgradeSlotitemLasso"],
-            sum(UPGRADE_CAPS["itemLasso"].values()) - UPGRADE_SLOT_BASE,
-        )
-
-        preset_max_upgrades(props)
-        self.assertEqual(len(item_records), len(props[0]["value"]["items"]))
 
     def test_quad_cylinder_clip_size_uses_sixteen_point_cap(self):
         tweaks = [
